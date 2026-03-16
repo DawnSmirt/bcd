@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<script src="//code.tidio.co/vgoj9iuvgh7b6kwmnxh0cdimniznt89t.js" async></script>
+
+<script>
+
+function speak(text){
+
+const speech = new SpeechSynthesisUtterance(text)
+
+speech.lang="en-US"
+
+speech.rate=1
+
+speech.pitch=1
+
+speechSynthesis.speak(speech)
+
+}
+
+setInterval(()=>{
+
+const messages = document.querySelectorAll(".tidio-chatbot-message")
+
+if(messages.length>0){
+
+const lastMessage = messages[messages.length-1].innerText
+
+if(lastMessage !== window.lastSpoken){
+
+window.lastSpoken = lastMessage
+
+speak(lastMessage)
+
+}
+
+}
+
+},2000)
+
+</script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>
